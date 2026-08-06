@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميم & ميمي 💕 ذكرى خطوبتنا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image: url('m.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            direction: rtl;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* طبقة وردية شفافة فوق الصورة */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(251, 194, 235, 0.5) 0%, 
+                rgba(166, 193, 238, 0.3) 50%, 
+                rgba(248, 180, 217, 0.5) 100%
+            );
+            z-index: 0;
+        }
+
+        /* الأشرطة المتحركة (الهدايا) */
+        .gift-strip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .gift-item {
+            position: absolute;
+            font-size: 50px;
+            animation: slideGift 4s linear infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+        }
+
+        @keyframes slideGift {
+            0% {
+                transform: translateX(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* البطاقة الرئيسية */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 60px;
+            padding: 50px 35px;
+            max-width: 580px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 215, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            animation: floatCard 4s ease-in-out infinite;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px) rotateX(2deg); }
+            50% { transform: translateY(-15px) rotateX(-2deg); }
+        }
+
+        /* صندوق الهدية */
+        .gift-box {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            cursor: pointer;
+            animation: bounceGift 2s ease-in-out infinite;
+            transition: transform 0.5s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        @keyframes bounceGift {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .gift-box .box {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 20px 20px 10px 10px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(238, 90, 36, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid #ffd700;
+        }
+
+        /* شريط الهدية */
+        .gift-box .ribbon-h {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #ffd700;
+            transform: translateY(-50%);
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .gift-box .ribbon-v {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 20px;
+            height: 100%;
+            background: #ffd700;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .gift-box .bow {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            z-index: 3;
+            animation: sparkleBow 1.5s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+        }
+
+        @keyframes sparkleBow {
+            0% { transform: translateX(-50%) scale(1) rotate(-5deg); }
+            100% { transform: translateX(-50%) scale(1.2) rotate(5deg); }
+        }
+
+        /* النص على الهدية */
+        .gift-box .gift-text {
+            position: absolute;
+            z-index: 3;
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            line-height: 1.4;
+            padding: 10px;
+        }
+
+        .gift-box .gift-text small {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* زرار فتح الهدية */
+        .open-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 45px;
+            background: linear-gradient(135deg, #ffd700, #f9a825);
+            border: none;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #5a2d3c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            animation: pulseBtn 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseBtn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .open-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.7);
+            background: linear-gradient(135deg, #ffe082, #f9a825);
+        }
+
+        /* المحتوى المخفي (يظهر بعد فتح الهدية) */
+        .hidden-content {
+            display: none;
+            animation: fadeInUp 1s ease;
+            margin-top: 20px;
+        }
+
+        .hidden-content.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .romantic-text {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin: 20px 0;
+        }
+
+        .romantic-text h2 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .romantic-text p {
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .romantic-text .highlight {
+            color: #fff5c4;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 12px 18px;
+            min-width: 75px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .countdown-item span {
+            display: block;
+            color: #ffd700;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .countdown-item small {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        /* أزرار التواصل */
+        .social-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .footer {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.8rem;
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .footer span {
+            color: #ff6b6b;
+        }
+
+        /* قلوب متطايرة */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 25px;
+            color: rgba(255, 182, 193, 0.3);
+            animation: riseHeart 12s linear infinite;
+        }
+
+        @keyframes riseHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.3);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(-10vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* نجوم متلألئة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            color: #ffd700;
+            font-size: 10px;
+            animation: twinkle 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* تنسيق الجوال */
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 18px;
+                border-radius: 40px;
+            }
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+            .gift-box .gift-text {
+                font-size: 1.2rem;
+            }
+            .gift-box .bow {
+                font-size: 35px;
+                top: -20px;
+            }
+            .romantic-text h2 {
+                font-size: 1.5rem;
+            }
+            .countdown-item {
+                min-width: 60px;
+                padding: 8px 12px;
+            }
+            .countdown-item span {
+                font-size: 1.6rem;
+            }
+            .open-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- نجوم متلألئة -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- قلوب متطايرة -->
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <!-- أشرطة الهدايا المتحركة -->
+    <div class="gift-strip" id="giftStrip"></div>
+
+    <!-- البطاقة الرئيسية -->
+    <div class="card">
+
+        <!-- صندوق الهدية -->
+        <div class="gift-box" id="giftBox">
+            <div class="box">
+                <div class="ribbon-h"></div>
+                <div class="ribbon-v"></div>
+                <div class="gift-text">
+                    🎁
+                    <small>إضغط للفتح</small>
+                </div>
+            </div>
+            <div class="bow">🎀</div>
+        </div>
+
+        <!-- زر فتح الهدية -->
+        <button class="open-btn" id="openGiftBtn">
+            ✨ إفتحي هديتك ✨
+        </button>
+
+        <!-- المحتوى المخفي (يظهر بعد فتح الهدية) -->
+        <div class="hidden-content" id="hiddenContent">
+
+            <div class="romantic-text">
+                <h2>💕 ميمي حبيبتي 💕</h2>
+                <p>
+                    <span class="highlight">مقدمه من خطيبك ميم</span><br><br>
+                    في يوم خطوبتنا<br>
+                    <span class="highlight">٧ أغسطس ٢٠٢٥</span><br><br>
+                    ومن قلبي لكِ في<br>
+                    <span class="highlight">أول ذكرى خطوبتنا</span><br>
+                    ِ<span class="highlight">٧ أغسطس ٢٠٢٦</span><br><br>
+                    ❤️ أنتِ أجمل هدية في حياتي ❤️<br>
+                    ✨ أحبك أكثر مما تتخيلين ✨
+                </p>
+            </div>
+
+            <!-- العد التنازلي -->
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span id="days">00</span>
+                    <small>يوم</small>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours">00</span>
+                    <small>ساعة</small>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes">00</span>
+                    <small>دقيقة</small>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds">00</span>
+                    <small>ثانية</small>
+                </div>
+            </div>
+
+            <!-- أزرار التواصل -->
+            <div class="social-btns">
+                <a href="https://youtu.be/lC_oE025a1g?si=Xhxe7FE66rJ5uRDo" target="_blank" class="social-btn">
+                    🎵 أغنيتنا
+                </a>
+                <a href="#" class="social-btn" onclick="shareLove()">
+                    💕 شاركي فرحتنا
+                </a>
+            </div>
+
+            <div class="footer">
+                <span>❤️</span> من ميم إلى ميمي .. في أول ذكرى خطوبتنا <span>❤️</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ========== تشغيل الأشرطة المتحركة ==========
+        function createGiftStrip() {
+            const strip = document.getElementById('giftStrip');
+            const gifts = ['🎁', '🎀', '💝', '🎉', '💍', '🌸', '✨', '💕', '🎊', '💖'];
+            
+            for (let i = 0; i < 15; i++) {
+                const gift = document.createElement('div');
+                gift.className = 'gift-item';
+                gift.textContent = gifts[Math.floor(Math.random() * gifts.length)];
+                gift.style.top = Math.random() * 100 + '%';
+                gift.style.fontSize = (Math.random() * 30 + 30) + 'px';
+                gift.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                gift.style.animationDelay = (Math.random() * 4) + 's';
+                strip.appendChild(gift);
+            }
+        }
+        createGiftStrip();
+
+        // ========== نجوم متلألئة ==========
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = '✦';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.fontSize = (Math.random() * 10 + 6) + 'px';
+                star.style.animationDelay = (Math.random() * 3) + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // ========== قلوب متطايرة ==========
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartSymbols = ['❤️', '💕', '💗', '💖', '💝', '🌸'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                heart.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // ========== فتح الهدية ==========
+        const giftBox = document.getElementById('giftBox');
+        const openBtn = document.getElementById('openGiftBtn');
+        const hiddenContent = document.getElementById('hiddenContent');
+
+        function openGift() {
+            // إخفاء الهدية مع تأثير
+            giftBox.style.transition = 'all 0.8s ease';
+            giftBox.style.transform = 'scale(0) rotate(180deg)';
+            giftBox.style.opacity = '0';
+            
+            // إخفاء الزر
+            openBtn.style.transition = 'all 0.5s ease';
+            openBtn.style.transform = 'scale(0)';
+            openBtn.style.opacity = '0';
+            
+            // إظهار المحتوى بعد ثانية
+            setTimeout(() => {
+                hiddenContent.classList.add('show');
+                // تشغيل الأغنية تلقائياً (يفتح في تبويب جديد)
+                window.open('https://youtu.be/lC_oE025a1g?si=Xhxe7FE66rJ5uRDo', '_blank');
+            }, 1000);
+
+            // تفجير قلوب
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.left = (Math.random() * 80 + 10) + '%';
+                    heart.style.top = (Math.random() * 80 + 10) + '%';
+                    heart.style.zIndex = '999';
+                    heart.style.pointerEvents = 'none';
+                    heart.textContent = ['❤️', '💕', '💗', '💖', '💝', '🎉', '✨', '🌸'][Math.floor(Math.random() * 8)];
+                    heart.style.animation = 'riseHeart 3s ease-out forwards';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 80);
+            }
+        }
+
+        // فتح عند الضغط على الهدية أو الزر
+        giftBox.addEventListener('click', openGift);
+        openBtn.addEventListener('click', openGift);
+
+        // ========== العد التنازلي ==========
+        const targetDate = new Date('2026-08-07T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').innerHTML = '🎉';
+                document.getElementById('hours').innerHTML = '🎉';
+                document.getElementById('minutes').innerHTML = '🎉';
+                document.getElementById('seconds').innerHTML = '🎉';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerHTML = String(days).padStart(2, '0');
+            document.getElementById('hours').innerHTML = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerHTML = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ========== مشاركة الفرحة ==========
+        function shareLove() {
+            const text = '💕 ميمي حبيبتي .. أنتِ أجمل هدية في حياتي! 💕 من ميم في أول ذكرى خطوبتنا 🎉';
+            if (navigator.share) {
+                navigator.share({
+                    title: 'ميم & ميمي 💕',
+                    text: text,
+                });
+            } else {
+                alert(text + '\n\nانسخي وشاركي الفرحة! 💕');
+            }
+        }
+
+        console.log('💕 مبروك يا ميم وميمي .. أنتما أجمل قصة حب 💕');
+    </script>
+
+</body>
+</html>
