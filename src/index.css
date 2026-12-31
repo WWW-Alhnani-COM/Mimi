@@ -178,21 +178,21 @@ main { position: relative; overflow: clip; }
 .audio-dock {
   flex-direction: column;
   align-items: stretch;
-  width: 224px;
-  padding: 10px;
-  border-radius: 14px;
+  width: 164px;
+  padding: 8px;
+  border-radius: 12px;
 }
 .youtube-player-frame {
-  width: 200px;
-  height: 200px;
+  width: 144px;
+  height: 81px;
   overflow: hidden;
   border-radius: 9px;
   background: #21171b;
 }
 .youtube-player-frame iframe {
   display: block;
-  width: 200px;
-  height: 200px;
+  width: 144px;
+  height: 81px;
   border: 0;
 }
 .audio-controls {
