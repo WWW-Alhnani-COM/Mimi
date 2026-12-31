@@ -173,3 +173,37 @@ main { position: relative; overflow: clip; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* YouTube player: keep the official embed visible and user-controllable. */
+.audio-dock {
+  flex-direction: column;
+  align-items: stretch;
+  width: 224px;
+  padding: 10px;
+  border-radius: 14px;
+}
+.youtube-player-frame {
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #21171b;
+}
+.youtube-player-frame iframe {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border: 0;
+}
+.audio-controls {
+  justify-content: center;
+  padding-top: 7px;
+}
+@media (max-width: 600px) {
+  .audio-dock {
+    bottom: 13px;
+    left: 13px;
+    transform: scale(.82);
+    transform-origin: bottom left;
+  }
+}
