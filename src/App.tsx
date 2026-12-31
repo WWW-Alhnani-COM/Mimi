@@ -46,12 +46,11 @@ function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; 
 }
 
 export default function App() {
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const youtubeRef = useRef<HTMLIFrameElement>(null);
   const [entered, setEntered] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(0.62);
-  const [audioUnavailable, setAudioUnavailable] = useState(false);
   const [messageIndex, setMessageIndex] = useState(0);
   const [petalBurst, setPetalBurst] = useState(0);
   const reduce = useReducedMotion();
@@ -82,69 +81,38 @@ export default function App() {
     };
   }, [reduce]);
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = 0;
-    audio.muted = false;
-    const attempt = audio.play();
-    if (attempt) {
-      attempt.then(() => setPlaying(true)).catch(() => setPlaying(false));
-    }
-  }, []);
-
-  const startExperience = async () => {
-    setEntered(true);
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.muted = false;
-    audio.volume = 0;
-    try {
-      await audio.play();
-      setPlaying(true);
-      let step = 0;
-      const fade = window.setInterval(() => {
-        step += 1;
-        if (!audioRef.current) {
-          window.clearInterval(fade);
-          return;
-        }
-        audioRef.current.volume = Math.min(volume, (volume * step) / 18);
-        if (step >= 18) window.clearInterval(fade);
-      }, 45);
-    } catch {
-      setAudioUnavailable(true);
-      setPlaying(false);
-    }
+  const sendYouTubeCommand = (func: string, args: unknown[] = []) => {
+    youtubeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func, args }),
+      'https://www.youtube.com'
+    );
   };
 
-  const togglePlayback = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (playing) {
-      audio.pause();
-      setPlaying(false);
-      return;
-    }
-    try {
-      await audio.play();
-      audio.volume = muted ? 0 : volume;
-      setPlaying(true);
-      setAudioUnavailable(false);
-    } catch {
-      setAudioUnavailable(true);
-    }
+  const startExperience = () => {
+    setEntered(true);
+    // The entry button click is the user's gesture that permits audible playback.
+    sendYouTubeCommand('unMute');
+    sendYouTubeCommand('setVolume', [Math.round(volume * 100)]);
+    sendYouTubeCommand('playVideo');
+    setMuted(false);
+    setPlaying(true);
+  };
+
+  const togglePlayback = () => {
+    sendYouTubeCommand(playing ? 'pauseVideo' : 'playVideo');
+    setPlaying(!playing);
   };
 
   const updateVolume = (next: number) => {
     setVolume(next);
-    if (audioRef.current) audioRef.current.volume = muted ? 0 : next;
+    sendYouTubeCommand('setVolume', [Math.round((muted ? 0 : next) * 100)]);
   };
 
   const toggleMute = () => {
     const next = !muted;
     setMuted(next);
-    if (audioRef.current) {\n      audioRef.current.muted = next;\n      audioRef.current.volume = next ? 0 : volume;\n    }
+    sendYouTubeCommand(next ? 'mute' : 'unMute');
+    if (!next) sendYouTubeCommand('setVolume', [Math.round(volume * 100)]);
   };
 
   const shareMessage = async () => {
@@ -163,7 +131,6 @@ export default function App() {
 
   return (
     <main>
-      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}audio/mimi-song.mp3`} preload="auto" loop onError={() => setAudioUnavailable(true)} />
       <PetalField burst={petalBurst} />
       <div className="ambient-glow" aria-hidden="true" />
 
@@ -284,7 +251,7 @@ export default function App() {
         <button className="share-button" onClick={shareMessage} aria-label="مشاركة الرسالة">مشاركة هذه الرسالة <Sparkles size={14} /></button>
       </footer>
 
-      <AudioDock playing={playing} muted={muted} volume={volume} unavailable={audioUnavailable} onToggle={togglePlayback} onMute={toggleMute} onVolume={updateVolume} />
+      <AudioDock youtubeRef={youtubeRef} playing={playing} muted={muted} volume={volume} onToggle={togglePlayback} onMute={toggleMute} onVolume={updateVolume} />
     </main>
   );
 }
