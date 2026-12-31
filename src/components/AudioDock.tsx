@@ -3,21 +3,32 @@ import { motion } from 'framer-motion';
 import { Music2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 
 type Props = {
-  audioRef: RefObject<HTMLAudioElement | null>;
+  youtubeRef: RefObject<HTMLIFrameElement | null>;
   playing: boolean;
   muted: boolean;
   volume: number;
-  unavailable: boolean;
   onToggle: () => void;
   onMute: () => void;
   onVolume: (value: number) => void;
 };
 
-export default function AudioDock({ playing, muted, volume, unavailable, onToggle, onMute, onVolume }: Props) {
+export default function AudioDock({ youtubeRef, playing, muted, volume, onToggle, onMute, onVolume }: Props) {
   return (
-    <motion.aside className="audio-dock" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.6 }} aria-label="مشغل الموسيقى">
-      <div className={`vinyl ${playing ? 'is-playing' : ''}`} aria-hidden="true"><div className="vinyl-groove"><div className="vinyl-label"><Music2 size={15} /></div></div></div>
+    <motion.aside className="audio-dock" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.6 }} aria-label="مشغل أغنية ميمي">
+      <div className="youtube-player-frame">
+        <iframe
+          ref={youtubeRef}
+          title="الأغنية التي اخترتها لميمي"
+          src="https://www.youtube.com/embed/MFHs9CoEmuk?autoplay=1&controls=1&enablejsapi=1&playsinline=1&loop=1&playlist=MFHs9CoEmuk&rel=0"
+          width="200"
+          height="200"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </div>
       <div className="audio-controls">
+        <div className={'vinyl ' + (playing ? 'is-playing' : '')} aria-hidden="true"><div className="vinyl-groove"><div className="vinyl-label"><Music2 size={15} /></div></div></div>
         <button className="audio-action main-audio-action" onClick={onToggle} aria-label={playing ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى'} title={playing ? 'إيقاف' : 'تشغيل'}>
           {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
         </button>
@@ -29,7 +40,6 @@ export default function AudioDock({ playing, muted, volume, unavailable, onToggl
           <input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => onVolume(Number(event.target.value))} />
         </label>
       </div>
-      {unavailable && <span className="audio-hint" role="status">أضيفي mimi-song.mp3</span>}
     </motion.aside>
   );
 }
