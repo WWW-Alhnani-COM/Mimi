@@ -135,7 +135,7 @@ export default function App() {
   const toggleMute = () => {
     const next = !muted;
     setMuted(next);
-    if (audioRef.current) audioRef.current.muted = next;
+    if (audioRef.current) {\n      audioRef.current.muted = next;\n      audioRef.current.volume = next ? 0 : volume;\n    }
   };
 
   const shareMessage = async () => {
@@ -154,7 +154,7 @@ export default function App() {
 
   return (
     <main>
-      <audio ref={audioRef} src="/audio/mimi-song.mp3" preload="auto" loop onError={() => setAudioUnavailable(true)} />
+      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}audio/mimi-song.mp3`} preload="auto" loop onError={() => setAudioUnavailable(true)} />
       <PetalField burst={petalBurst} />
       <div className="ambient-glow" aria-hidden="true" />
 
