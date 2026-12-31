@@ -5,6 +5,7 @@ import { Music2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 type Props = {
   youtubeRef: RefObject<HTMLIFrameElement | null>;
   playing: boolean;
+  enabled: boolean;
   muted: boolean;
   volume: number;
   onToggle: () => void;
@@ -12,16 +13,16 @@ type Props = {
   onVolume: (value: number) => void;
 };
 
-export default function AudioDock({ youtubeRef, playing, muted, volume, onToggle, onMute, onVolume }: Props) {
+export default function AudioDock({ youtubeRef, playing, enabled, muted, volume, onToggle, onMute, onVolume }: Props) {
   return (
     <motion.aside className="audio-dock" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.6 }} aria-label="مشغل أغنية ميمي">
       <div className="youtube-player-frame">
         <iframe
           ref={youtubeRef}
           title="الأغنية التي اخترتها لميمي"
-          src="https://www.youtube.com/embed/MFHs9CoEmuk?autoplay=1&controls=1&enablejsapi=1&playsinline=1&loop=1&playlist=MFHs9CoEmuk&rel=0"
-          width="200"
-          height="200"
+          src={`https://www.youtube.com/embed/MFHs9CoEmuk?autoplay=${enabled ? 1 : 0}&controls=1&enablejsapi=1&playsinline=1&loop=1&playlist=MFHs9CoEmuk&rel=0`}
+          width="144"
+          height="81"
           allow="autoplay; encrypted-media; picture-in-picture"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
