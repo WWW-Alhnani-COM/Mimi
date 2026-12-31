@@ -251,7 +251,7 @@ export default function App() {
         <button className="share-button" onClick={shareMessage} aria-label="مشاركة الرسالة">مشاركة هذه الرسالة <Sparkles size={14} /></button>
       </footer>
 
-      <AudioDock youtubeRef={youtubeRef} playing={playing} muted={muted} volume={volume} onToggle={togglePlayback} onMute={toggleMute} onVolume={updateVolume} />
+      <AudioDock youtubeRef={youtubeRef} enabled={entered} playing={playing} muted={muted} volume={volume} onToggle={togglePlayback} onMute={toggleMute} onVolume={updateVolume} />
     </main>
   );
 }
