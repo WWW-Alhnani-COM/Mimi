@@ -60,6 +60,15 @@ export default function App() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.28], [1, 0.3]);
 
   useEffect(() => {
+    const onPointerMove = (event: PointerEvent) => {
+      document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
+      document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onPointerMove);
+  }, []);
+
+  useEffect(() => {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.85 });
     let frame = 0;
     const raf = (time: number) => {
