@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Lenis from 'lenis';
-import { ArrowDown, Flower2, Heart, HeartHandshake, MoonStar, ShieldCheck, Sparkles, Sun, HandHeart, Mail, Stars } from 'lucide-react';
+import { ArrowDown, Flower2, Heart, HeartHandshake, MoonStar, ShieldCheck, Sparkles, Sun, Mail, Stars } from 'lucide-react';
 import AudioDock from './components/AudioDock';
 import PetalField from './components/PetalField';
 
@@ -30,7 +30,7 @@ const moments = [
   'يا ميمي، أتمنى أن يكون عامنا الجديد بداية لأيام نعيشها معاً.'
 ];
 
-function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
+function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
