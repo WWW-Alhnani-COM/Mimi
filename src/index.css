@@ -207,3 +207,50 @@ main { position: relative; overflow: clip; }
     transform-origin: bottom left;
   }
 }
+
+
+/* Compact music launcher; the YouTube iframe stays mounted while hidden. */
+.audio-dock { position: fixed; }
+.audio-collapse-action {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #87515b;
+  background: rgba(255,253,252,.92);
+}
+.audio-collapse-action:hover { color: var(--rose); background: #fff0f1; }
+.audio-dock.is-collapsed {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.audio-dock.is-collapsed .youtube-player-frame {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.audio-dock.is-collapsed .audio-restore-action {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--rose);
+  box-shadow: 0 5px 16px rgba(158,27,50,.2);
+}
+.audio-dock.is-collapsed .audio-restore-action:hover { background: #7f172b; }
